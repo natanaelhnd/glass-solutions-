@@ -1376,7 +1376,7 @@
         <button type="button" class="footer-admin-link" onclick="openAdminModal()">Modo administración de pruebas (simulación)</button>
       </div>
       <div class="footer-note">
-        Prototipo Fase 2 · Galería funcional de pruebas.<br>
+        Prototipo Fase 2 · V4.1 · Galería funcional de pruebas.<br>
         Almacenamiento local en IndexedDB (sin servidores externos, sin Supabase y sin precios).
       </div>
     </div>
@@ -1476,8 +1476,10 @@
 
     <div class="admin-toolbar">
       <button type="button" class="btn btn-sm" id="btn-view-mode" onclick="toggleViewMode()">Vista: Cliente</button>
-      <label class="btn btn-sm btn-outline" for="admin-file-input" style="margin:0;">Seleccionar fotos / cámara</label>
-      <input id="admin-file-input" type="file" accept="image/*" multiple capture="environment" hidden>
+      <label class="btn btn-sm btn-outline" for="admin-file-input" style="margin:0;">Seleccionar fotografías</label>
+      <input id="admin-file-input" type="file" accept="image/*" multiple hidden>
+      <label class="btn btn-sm btn-outline" for="admin-camera-input" style="margin:0;">Tomar fotografía</label>
+      <input id="admin-camera-input" type="file" accept="image/*" capture="environment" hidden>
       <button type="button" class="btn btn-sm btn-outline" onclick="exportBackup()">Exportar respaldo</button>
       <label class="btn btn-sm btn-outline" for="import-backup-input" style="margin:0;">Importar respaldo</label>
       <input id="import-backup-input" type="file" accept="application/json,.json" hidden>
@@ -1863,7 +1865,7 @@
     }
 
     // Selección múltiple y vista previa antes de guardar
-    document.getElementById('admin-file-input').addEventListener('change', async (e) => {
+    async function handleAdminPhotoSelection(e) {
       const files = Array.from(e.target.files || []);
       if (!files.length) return;
 
@@ -1907,7 +1909,9 @@
 
       e.target.value = '';
       renderQueue(warnings);
-    });
+    }
+    document.getElementById('admin-file-input').addEventListener('change', handleAdminPhotoSelection);
+    document.getElementById('admin-camera-input').addEventListener('change', handleAdminPhotoSelection);
 
     function renderQueue(warnings) {
       const panel = document.getElementById('upload-queue-panel');
